@@ -77,7 +77,7 @@ details p{margin:6px 0;color:var(--soft);font-size:14px}
  <div class="more">
   <div class="chips" id="chips"></div>
   <div class="row"><a class="lnk" id="other" href="drawing-room.html">See the drawing room option</a></div>
-  <details open><summary>What this option is</summary><p>The wall between the drawing room (15'0" x 12'0") and the multi purpose room (15'0" x 11'9") is removed, making one combined hall of about 15'0" x 24'3" at the entrance: formal seating by the door, and a family lounge with a TV beyond the two columns.</p><p>You lose the multi purpose room as a separate room. Dining moves into the central living room, at the balcony end, with sheer curtains that draw across it. The room by the kitchen, marked office on your labelled plan, becomes a study.</p></details>
+  <details open><summary>What this option is</summary><p>The wall between the drawing room (15'0" x 12'0") and the multi purpose room (15'0" x 11'9") is removed, making one combined hall of about 15'0" x 24'3" at the entrance: formal seating by the door, and a family lounge with a TV beyond the two columns.</p><p>You lose the multi purpose room as a separate room. Dining moves into the central living room, at the balcony end, with sheer curtains that draw across it. The room by the kitchen becomes a fourth bedroom, with its own door, and the kitchen opens from the dining area instead.</p></details>
   <details><summary>Design notes</summary>
    <p>Contemporary warm style: off-white walls, Italian-look stone in the public rooms, light oak in the bedrooms, walnut joinery, oatmeal upholstery with deep green and terracotta accents, brass lamps.</p>
    <p>No false ceiling anywhere. Every room keeps its full slab height. Light comes from flush ceiling lights, a few pendants, floor and table lamps, and slim fans sit close to the slab in the living room and bedrooms.</p><p>Floor-to-ceiling linen curtains, walnut skirting and door frames, black-framed windows and sliding glass doors to both balconies and between the kitchen and utility. The powder room has a WC, and each toilet has its shower behind a glass partition. The utility is sunk 6 inches with a floor-level utensil washing area. The views outside are illustrative.</p>
@@ -258,8 +258,9 @@ wall(20.75,0,20.75,7);
 wall(15,7,20.75,7,[[1.2,4.6,'door']]);
 wall(20.75,7,33.5,7,[[.4,12.35,'slide',4]],{cin:1});
 wall(33.5,0,33.5,7);
-wall(30,12,30,30,[[13,16,'door']]);
-wall(30,12,49.5,12,[[5,8,'door']]);
+wall(30,12,30,30,B?[[.6,3.5,'door'],[13,16,'door']]:[[13,16,'door']]);
+wall(30,12,49.5,12,B?[]:[[5,8,'door']]);
+if(B)wall(30,7.3,30,12,[[1,3.8,'door']]);
 wall(44,12,44,23.5,[[4.3,9.3,'slide',2]]);
 wall(30,23.5,49.5,23.5);
 wall(39.5,23.5,39.5,30,[[2.5,5,'door']]);
@@ -413,11 +414,11 @@ if(!B){
 dtable(41.5,6,0);pendant(41.5,6,6.8,5.5);bx(6.4,.02,1.1,mat.terra,41.5,2.55,6,furn,false);for(const x of[40.4,41.5,42.6]){cyl(.12,.15,.4,mat.brass,x,2.76,6,furn,12);cyl(.06,.06,.35,mat.cream,x,3.13,6,furn,10);const f=new THREE.Mesh(new THREE.ConeGeometry(.04,.12,8),mat.diya);f.position.set(x,3.36,6);furn.add(f)}
 console_(34.6,3.5,Math.PI/2,5,31);plant(48.4,1.2,1.1);plant(34.4,10.8);
 }else{
- // study: the plan's office, now that dining sits in the living room
- rug(41.5,6.4,9,6,rugT('#e2d9c9','#3a5a49','#b86a45'));
- desk(41.5,1.35,0,6.5);shelf(34.45,3.6,Math.PI/2,5);
- chair(46.6,9.2,Math.PI*1.2,mat.terra);flamp(48.6,10.9);plant(48.4,1.2,1.1);plant(34.4,10.8);
- art(41.5,11.68,Math.PI,5.8,4.4,2.6,71);pendant(41.5,6.4,7.4);
+ // bed room 3: the fourth bedroom in this option
+ rug(41.5,7.6,8.5,6.4,rugT('#e6dfd2','#8aa597','#b86a45'));
+ bed(41.5,8.1,Math.PI,5.5,6.8,mat.sage);night(37.1,10.9,Math.PI);night(45.9,10.9,Math.PI);
+ art(41.5,11.68,Math.PI,6.7,4.4,2.2,71);
+ wardrobe(34.8,3.6,Math.PI/2,6);desk(42,1.35,0,4.6);plant(48.4,1.2,1.1);flamp(48.6,10.9);
 }
 
 /* kitchen + pantry */
@@ -437,7 +438,7 @@ cyl(.025,.025,2.4,mat.brass,34.5,4.6,23.1,furn,8).rotation.z=Math.PI/2;
 for(let i=0;i<4;i++){bx(.06,.9,.06,mat.steel,33.6+i*.6,4.15,23.06,furn,false);cyl(.14,.14,.05,mat.steel,33.6+i*.6,3.7,23.0,furn,10)}
 {const g=grp(38,17.7);bx(4.8,2.75,2.2,mat.walnut,0,1.4,0,g);bx(5.4,.15,2.8,mat.marbleTop,0,2.85,0,g);cyl(.55,.3,.25,mat.walnut,-1,3.05,0,g,20);ball(.2,mat.marigold,-1.1,3.25,.1,g);ball(.2,mat.terra,-.85,3.25,-.1,g);ball(.19,mat.leaf2,-1.05,3.3,-.15,g);cyl(.25,.2,.4,mat.pot,1.3,3.12,0,g,12);ball(.3,mat.leaf,1.3,3.45,0,g)}
 pendant(38,17.7,7.2,4);
-fridge(31.5,14,Math.PI/2);
+if(B)fridge(36.5,13.5,0);else fridge(31.5,14,Math.PI/2);
 {const g=grp(31.4,16.6,Math.PI/2);bx(2,8,2.2,mat.sage,0,4,0,g);bx(1.7,1.4,.05,mat.tv,0,3.3,1.11,g,false);bx(1.7,1,.05,mat.tv,0,5.1,1.11,g,false);bx(1.4,.06,.06,mat.steel,0,4.1,1.15,g,false)}
 {const g=grp(31.4,20,Math.PI/2);bx(4.6,2.4,2.2,mat.sage,0,1.2,0,g);bx(4.6,.1,2.2,mat.quartz,0,2.45,0,g);bx(4.6,.1,2.2,mat.sage,0,7.95,0,g);bx(.1,8,2.2,mat.sage,-2.25,4,0,g);bx(.1,8,2.2,mat.sage,2.25,4,0,g);bx(4.5,5.5,.08,mat.walnut,0,5.2,-1.05,g);
  for(const xx of[-1.2,1.2])bx(1.3,.7,1.4,mat.cane,xx,2.85,0,g);
@@ -535,9 +536,9 @@ const rooms=[
  {id:'sitout',n:'Balcony',d:'sit out, 11\'7½" x 6\'9"',r:[20.75,0,33.5,7],v:[32,5.8,22,1.5],tour:'Next to the pooja room is the balcony, through full-height sliding glass from the living room: planters on two sides, teak chairs, a hanging egg chair and warm lights along the railing.'},
  ...(B?[{id:'dining',n:'Dining',d:'in the living room',r:[15,7,30,15.6],v:[28.6,14.6,18.5,9],tour:'Dining now sits in the living room at the balcony end, with sheer curtains that draw across to close off the family lounge.'}]:[]),
  {id:'living',n:'Living',d:'14\'0" x 22\'0"',r:[15,7,30,30],v:[16.6,28.6,26,10],tour:B?'The central room becomes the dining cum hall: the family lounge here, and dining at the balcony end behind sheer curtains.':'The central living room is the family room every other room opens off.'},
- B?{id:'study',n:'Study',d:'16\'0" x 12\'0"',r:[30,0,49.5,12],v:[31.2,10.6,46,3],tour:'The room by the kitchen, marked office on your labelled plan, becomes a study now that dining has moved.'}
+ B?{id:'bed3',n:'Bed room 3',d:'16\'0" x 12\'0"',r:[30,0,49.5,12],v:[31.6,9.7,45,5],tour:'The room by the kitchen becomes a fourth bedroom, with its own door from the dining end and a share of the balcony glass.'}
   :{id:'dining',n:'Dining',d:'16\'0" x 12\'0"',r:[30,0,49.5,12],v:[31.2,10.6,46,3],tour:'An eight-seat dining table under a long brass pendant.'},
- {id:'kitchen',n:'Kitchen',d:'13\'3" x 10\'9"',r:[30,12,44,23.5],v:[34,18.2,44,14.6],tour:'Sage kitchen with a black quartz top: hob and chimney on one wall, sink on the other, a walnut and stone island, and a pantry wall with the fridge, an oven tower and lit open shelves. A sliding glass door opens to the utility.'},
+ {id:'kitchen',n:'Kitchen',d:'13\'3" x 10\'9"',r:[30,12,44,23.5],v:[34,18.2,44,14.6],tour:'Sage kitchen with a black quartz top: hob and chimney on one wall, sink on the other, a walnut and stone island, and a pantry wall with the fridge, an oven tower and lit open shelves. A sliding glass door opens to the utility.'+(B?' In this option you enter it from the dining area.':'')},
  {id:'utility',n:'Utility',d:'5\'0" x 10\'9", sunk 6"',r:[44,12,49.5,23.5],v:[45.6,13.4,47,22],tour:'The utility beside the kitchen is sunk 6 inches: washing machine and dishwasher under the counter, and a utensil washing area on the floor with its own taps and a steel rack, with a wide window to the outside.'},
  {id:'dress',n:'Dress',d:'9\'0" x 6\'0"',r:[30,23.5,39.5,30],v:[31.4,27,39,25],tour:'The dress room leads to the master bed room and its toilet.'},
  {id:'toiletR',n:'Toilet',d:'9\'7½" x 6\'0"',r:[39.5,23.5,49.5,30],v:[41,27.4,48,25]},
@@ -549,11 +550,11 @@ const rooms=[
 ];
 const byId=Object.fromEntries(rooms.map(r=>[r.id,r]));
 const front=B?'hall':'drawing';
-const tourIds=['corridor',front,...(B?[]:['multi']),'puja','sitout','living','dining',...(B?['study']:[]),'kitchen','utility','pd','toiletC','dress','mbed','bed1','balcony','bed2'];
+const tourIds=['corridor',front,...(B?[]:['multi']),'puja','sitout','living','dining',...(B?['bed3']:[]),'kitchen','utility','pd','toiletC','dress','mbed','bed1','balcony','bed2'];
 
 /* ---------- UI: chips + labels ---------- */
 const chips=document.getElementById('chips'),labs=document.getElementById('labs');
-const chipIds=[front,...(B?[]:['multi']),'puja','sitout','living','dining',...(B?['study']:[]),'kitchen','utility','pd','mbed','bed1','balcony','bed2','corridor'];
+const chipIds=[front,...(B?[]:['multi']),'puja','sitout','living','dining',...(B?['bed3']:[]),'kitchen','utility','pd','mbed','bed1','balcony','bed2','corridor'];
 chips.innerHTML=chipIds.map(id=>`<button type="button" data-r="${id}">${byId[id].n}</button>`).join('');
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b){stopTour();goRoom(b.dataset.r)}});
 for(const r of rooms){if(['lobby','pd'].includes(r.id))continue;const el=document.createElement('div');el.className='lab'+(r.id===front?' hl':'');el.innerHTML=`${r.n}${r.d?`<small>${r.d}</small>`:''}`;el.onclick=()=>{goRoom(r.id)};labs.appendChild(el);r.el=el;r.c=new THREE.Vector3((r.r[0]+r.r[2])/2,1,(r.r[1]+r.r[3])/2)}
