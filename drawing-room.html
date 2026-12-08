@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Home 3D · Option B</title>
-<meta name="claude:search" content="Interactive furnished 3D walkthrough of an apartment floor plan, with one combined hall at the entrance. Walk at eye level from the corridor, take a guided tour, or switch to a cutaway overview with room names and sizes. Like a virtual show flat or home tour.">
+<title>Home 3D · Drawing room for guests</title>
+<meta name="claude:search" content="Interactive furnished 3D walkthrough of an apartment floor plan, with a separate drawing room for guests at the entrance. Walk at eye level from the corridor, take a guided tour, or switch to a cutaway overview with room names and sizes. Like a virtual show flat or home tour.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
@@ -60,7 +60,7 @@ details p{margin:6px 0;color:var(--soft);font-size:14px}
 <div id="load">Building the 3D home…</div>
 <canvas id="c" aria-label="3D model of the apartment"></canvas>
 <div class="card" id="card">
- <h1>Option B: combined hall</h1>
+ <h1>Drawing room for guests</h1>
  <p class="sub">Walk in from the corridor. Furnished and to scale from the plan.</p>
  <div class="row">
   <button id="bWalk" class="on" type="button">Walk</button>
@@ -70,8 +70,8 @@ details p{margin:6px 0;color:var(--soft);font-size:14px}
  </div>
  <div class="more">
   <div class="chips" id="chips"></div>
-  <div class="row"><a class="lnk" id="other" href="option-a.html">See option A</a></div>
-  <details open><summary>What this option is</summary><p>The wall between the drawing room (15'0" x 12'0") and the multi purpose room (15'0" x 11'9") is removed, making one combined hall of about 15'0" x 24'3" at the entrance: formal seating by the door, and a family lounge with a TV beyond the two columns.</p><p>You lose the multi purpose room as a separate room. Every other room follows the original plan.</p></details>
+  <div class="row"><a class="lnk" id="other" href="combined-hall.html">See the combined hall</a></div>
+  <details open><summary>What this option is</summary><p>The entrance opens into a separate drawing room (15'0" x 12'0") for guests. The multi purpose room (15'0" x 11'9") stays its own room behind it, shown here as a guest bedroom with a desk.</p><p>Every other room follows the original plan.</p></details>
   <details><summary>Design notes</summary>
    <p>Contemporary warm style: off-white walls, Italian-look stone in the public rooms, light oak in the bedrooms, walnut joinery, oatmeal upholstery with deep green and terracotta accents, brass lamps.</p>
    <p>No false ceiling anywhere. Every room keeps its full slab height. Light comes from flush ceiling lights, a few pendants, floor and table lamps.</p>
@@ -96,7 +96,7 @@ details p{margin:6px 0;color:var(--soft);font-size:14px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const OPT='B', B=OPT==='B';
+const OPT='A', B=OPT==='B';
 const load=document.getElementById('load');
 if(!window.THREE){load.textContent='The 3D viewer could not load. Please check your connection and reload the page.';}
 else{try{init();}catch(e){load.textContent='Something went wrong while building the model. Please reload the page.';console.error(e);}}
