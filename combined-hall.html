@@ -20,7 +20,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#dfe5e3;color:var(--in
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #c:active{cursor:grabbing}
 .card{position:fixed;left:14px;top:14px;width:min(360px,calc(100% - 28px));max-height:calc(100% - 120px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.12);z-index:5}
-h1{font:400 30px/1.05 "Instrument Serif",Georgia,serif;margin:0 0 6px;text-wrap:balance}
+#bHide{position:absolute;top:10px;right:10px;width:36px;min-height:36px;padding:0;justify-content:center;font-size:20px}
+#bShow{position:fixed;left:14px;top:14px;z-index:5;display:none;background:var(--card);backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.card.hide{display:none}
+h1{padding-right:40px;font:400 30px/1.05 "Instrument Serif",Georgia,serif;margin:0 0 6px;text-wrap:balance}
 .sub{color:var(--soft);margin:0 0 12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 button,.lnk{font:600 14px/1 "Instrument Sans",sans-serif;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
@@ -60,6 +63,7 @@ details p{margin:6px 0;color:var(--soft);font-size:14px}
 <div id="load">Building the 3D home…</div>
 <canvas id="c" aria-label="3D model of the apartment"></canvas>
 <div class="card" id="card">
+ <button id="bHide" type="button" aria-label="Minimize panel" title="Minimize">–</button>
  <h1>Combined hall</h1>
  <p class="sub">Walk in from the corridor. Furnished and to scale from the plan.</p>
  <div class="row">
@@ -82,6 +86,7 @@ details p{margin:6px 0;color:var(--soft);font-size:14px}
   </details>
  </div>
 </div>
+<button id="bShow" type="button" aria-label="Show panel">☰ Show panel</button>
 <div id="where">Corridor</div>
 <div id="cap"></div>
 <div id="hint">Drag to look around. Use W A S D or the arrows, or tap the floor to walk there.</div>
@@ -394,6 +399,9 @@ document.getElementById('bOver').onclick=()=>{stopTour();setMode('over')};
 const card=document.getElementById('card'),bMin=document.getElementById('bMin');
 bMin.onclick=()=>{card.classList.toggle('min');bMin.textContent=card.classList.contains('min')?'More':'Less'};
 if(innerWidth<600){card.classList.add('min');bMin.textContent='More'}
+const bHide=document.getElementById('bHide'),bShow=document.getElementById('bShow');
+bHide.onclick=()=>{card.classList.add('hide');bShow.style.display='inline-flex';bShow.focus()};
+bShow.onclick=()=>{card.classList.remove('hide');bShow.style.display='none';bHide.focus()};
 
 /* tour */
 let tour=null;const cap=document.getElementById('cap'),bTour=document.getElementById('bTour');
